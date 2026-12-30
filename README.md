@@ -1,16 +1,29 @@
-# flutter_application_1
+# サブスク管理 Pro
 
-A new Flutter project.
+サブスクや家賃・保険などの毎月・毎年の支払いを一覧にして、合計と内訳を見やすくする自分用のアプリです（Flutter 製、Web 版を GitHub Pages で公開）。
 
-## Getting Started
+- **一覧**: 月額・年額・月払いのみ・年払いのみで切り替え。カテゴリで絞り込み、金額順・日付順で並べ替え。「7日以内の支払い」で近い支払いをまとめて表示
+- **追加・編集**: よくあるサービスのプリセット、月払い／年払い、支払日、カテゴリ、利用頻度、メモ。削除しても「元に戻す」で戻せる
+- **分析レポート**: カテゴリ別のドーナツと棒グラフ、金額の大きい順のランキング（テーマ色のグラデーションか、カテゴリの色かを設定で選べる）
+- **AI診断プロンプト**: 登録内容（と、入れていれば手取り月収）をまとめた文章をコピーして、ほかの AI に貼り付けて見直しを相談できる
+- **CSV**: 書き出し・読み込みで、別の端末に引き継げる
+- **端末内に保存**: データは端末（Web 版はブラウザ）の中だけに保存され、どこにも送信されません
 
-This project is a starting point for a Flutter application.
+## 公開のしくみ
 
-A few resources to get you started if this is your first Flutter project:
+リポジトリの**ルートにあるのは、ビルド済みの Web 版**（`index.html`・`main.dart.js` など）です。GitHub Pages は `main` ブランチのルートをそのまま公開しています。`lib/` を変えただけでは公開中のアプリは変わらないので、変えたら次のようにビルドして、できたファイルをルートに上書きしてください。
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```sh
+flutter test
+flutter build web --base-href /flutter_application_1/
+cp -r build/web/* .
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## ファイル
+
+| 場所 | 内容 |
+|---|---|
+| `lib/` | アプリのソース（`home_screen.dart` 一覧と分析、`add_screen.dart` 追加・編集、`csv_io.dart` CSV、`date_calc.dart` 次の支払日の計算、`ai_prompt.dart` 診断プロンプト、`presets.dart` プリセット） |
+| `test/` | CSV と日付計算のテスト |
+| `web/` | Web 版のひな形（`index.html`・マニフェスト・アイコン） |
+| ルートの `index.html`・`main.dart.js` など | ビルド済みの Web 版（公開用） |
